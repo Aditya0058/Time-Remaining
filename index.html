@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Day Remaining</title>
+
+<style>
+  :root {
+    --progress: 0deg;
+  }
+
+  body {
+    margin: 0;
+    height: 100vh;
+    background: radial-gradient(circle at top, #14142b, #070711);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: Segoe UI, sans-serif;
+    color: #fff;
+  }
+
+  .card {
+    background: rgba(255,255,255,0.06);
+    backdrop-filter: blur(18px);
+    padding: 40px;
+    border-radius: 26px;
+    box-shadow: 0 35px 70px rgba(0,0,0,0.6);
+    text-align: center;
+  }
+
+  h1 {
+    margin-bottom: 28px;
+    font-weight: 600;
+    letter-spacing: 0.4px;
+  }
+
+  .pie {
+    width: 260px;
+    height: 260px;
+    border-radius: 50%;
+    background: conic-gradient(
+      #ff6a00 var(--progress),
+      rgba(255,255,255,0.08) 0deg
+    );
+    position: relative;
+    box-shadow:
+      inset 0 0 35px rgba(255,255,255,0.18),
+      0 25px 45px rgba(0,0,0,0.7);
+    transition: background 1s linear;
+  }
+
+  .pie::after {
+    content: "";
+    position: absolute;
+    inset: 20px;
+    border-radius: 50%;
+    background: radial-gradient(circle at top, #1a1a3d, #080814);
+    box-shadow: inset 0 0 25px rgba(0,0,0,0.85);
+  }
+
+  .center {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 2;
+  }
+
+  .percent {
+    font-size: 42px;
+    font-weight: 700;
+  }
+
+  .label {
+    font-size: 14px;
+    opacity: 0.7;
+  }
+</style>
+</head>
+<body>
+
+<div class="card">
+  <h1>Time Remaining Today</h1>
+
+  <div class="pie" id="pie">
+    <div class="center">
+      <div class="percent" id="percent">0%</div>
+      <div class="label">remaining</div>
+    </div>
+  </div>
+</div>
+
+<script>
+function updateRemaining() {
+  const now = new Date();
+
+  const start = new Date(now);
+  start.setHours(0, 0, 0, 0);
+
+  const end = new Date(start);
+  end.setDate(end.getDate() + 1);
+
+  const total = end - start;
+  const remaining = end - now;
+
+  const percent = Math.max((remaining / total) * 100, 0);
+  const degrees = (percent / 100) * 360;
+
+  document.getElementById("pie")
+    .style.setProperty("--progress", degrees + "deg");
+
+  document.getElementById("percent")
+    .innerText = percent.toFixed(2) + "%";
+}
+
+updateRemaining();
+setInterval(updateRemaining, 1000);
+</script>
+
+</body>
+</html>
